@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../application/providers.dart';
 import '../../domain/models/stock.dart';
+import '../widgets/market_widgets.dart';
 import '../widgets/quote_tile.dart';
 import 'ticket_screen.dart';
 
@@ -22,7 +23,7 @@ class MarketScreen extends ConsumerWidget {
             icon: const Icon(Icons.tune),
             onPressed: () => showModalBottomSheet<void>(
               context: context,
-              builder: (_) => _FeedSettings(current: interval),
+              builder: (_) => FeedSettings(current: interval),
             ),
           ),
         ],
@@ -97,44 +98,4 @@ class MarketScreen extends ConsumerWidget {
       ),
     );
   }
-}
-
-class _FeedSettings extends ConsumerWidget {
-  const _FeedSettings({required this.current});
-  final int current;
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => Padding(
-    padding: const EdgeInsets.all(22),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Mock feed speed',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        const Text('Shorter interval increases the overall tick rate.'),
-        for (final ms in [1000, 500, 180, 20])
-          RadioListTile<int>(
-            value: ms,
-            groupValue: current,
-            title: Text(
-              ms == 20
-                  ? 'Stress test — 50 ticks/sec overall'
-                  : ms == 180
-                  ? 'Fast — ~5.5 ticks/sec overall'
-                  : ms == 500
-                  ? 'Normal — 2 ticks/sec overall'
-                  : 'Slow — 1 tick/sec overall',
-            ),
-            onChanged: (v) {
-              if (v != null)
-                ref.read(tradingControllerProvider.notifier).setTickRate(v);
-              Navigator.pop(context);
-            },
-          ),
-      ],
-    ),
-  );
 }
