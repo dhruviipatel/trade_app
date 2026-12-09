@@ -8,9 +8,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:trade_app/application/providers.dart';
 import 'package:trade_app/domain/models/stock.dart';
+import 'package:trade_app/presentation/screens/watchlist_screen.dart';
 import 'package:trade_app/presentation/widgets/quote_tile.dart';
 
 void main() {
@@ -37,5 +39,28 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('TEST'), findsOneWidget);
+  });
+
+  testWidgets('removing a stock keeps the other watchlist stocks', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+        child: const MaterialApp(home: WatchlistScreen()),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byTooltip('Remove RELIANCE from watchlist'));
+    await tester.pump();
+
+    expect(find.text('4 stocks'), findsNothing);
+    expect(find.text('3 stocks'), findsOneWidget);
+    expect(find.text('RELIANCE'), findsNothing);
+    expect(find.text('TCS'), findsOneWidget);
   });
 }

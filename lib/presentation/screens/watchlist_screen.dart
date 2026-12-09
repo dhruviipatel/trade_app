@@ -151,9 +151,32 @@ class WatchlistScreen extends ConsumerWidget {
                                                 TicketScreen(symbol: symbol),
                                           ),
                                         ),
-                                        trailing: const Icon(
-                                          Icons.drag_handle,
-                                          color: Colors.grey,
+                                        trailing: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            IconButton(
+                                              tooltip:
+                                                  'Remove $symbol from watchlist',
+                                              onPressed: () => ref
+                                                  .read(
+                                                    tradingControllerProvider
+                                                        .notifier,
+                                                  )
+                                                  .removeStock(
+                                                    active.id,
+                                                    symbol,
+                                                  ),
+                                              icon: const Icon(
+                                                Icons.delete_outline,
+                                                color: Colors.red,
+                                                size: 15,
+                                              ),
+                                            ),
+                                            const Icon(
+                                              Icons.drag_handle,
+                                              color: Colors.grey,
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     );
