@@ -4,14 +4,28 @@ A new Flutter project.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+Instructions to run this app:
 
-A few resources to get you started if this is your first Flutter project:
+Check your Flutter installation:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+flutter doctor
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Getting Started
+
+1. Clone the repository
+
+git clone https://github.com/dhruviipatel/trade_app.git
+
+2. Navigate to the project directory
+
+cd trade_app
+
+3. Install dependencies
+
+flutter pub get
+
+4. Run the application
+
+Connect an emulator or physical device and execute:
+
+flutter run
