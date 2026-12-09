@@ -41,7 +41,7 @@ void main() {
     expect(find.text('TEST'), findsOneWidget);
   });
 
-  testWidgets('removing a stock keeps the other watchlist stocks', (
+  testWidgets('stock removal requires confirmation', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -55,10 +55,35 @@ void main() {
     );
     await tester.pump();
 
+    await tester.drag(
+      find.byKey(const ValueKey('default-RELIANCE')),
+      const Offset(-400, 0),
+    );
+    await tester.pump();
+
+    expect(find.text('Remove stock?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pump();
+
+    expect(find.text('4 stocks'), findsOneWidget);
+    expect(find.text('RELIANCE'), findsOneWidget);
+
     await tester.tap(find.byTooltip('Remove RELIANCE from watchlist'));
     await tester.pump();
 
-    expect(find.text('4 stocks'), findsNothing);
+    expect(find.text('Remove stock?'), findsOneWidget);
+
+    await tester.tap(find.text('Cancel'));
+    await tester.pump();
+
+    expect(find.text('4 stocks'), findsOneWidget);
+    expect(find.text('RELIANCE'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Remove RELIANCE from watchlist'));
+    await tester.pump();
+    await tester.tap(find.text('Remove'));
+    await tester.pump();
+
     expect(find.text('3 stocks'), findsOneWidget);
     expect(find.text('RELIANCE'), findsNothing);
     expect(find.text('TCS'), findsOneWidget);

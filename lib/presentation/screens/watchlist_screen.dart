@@ -131,11 +131,9 @@ class WatchlistScreen extends ConsumerWidget {
                                         padding: const EdgeInsets.only(
                                           right: 20,
                                         ),
-                                        child: const Icon(
-                                          Icons.delete,
-                                          color: Colors.white,
-                                        ),
                                       ),
+                                      confirmDismiss: (_) =>
+                                          _confirmRemoveStock(context, symbol),
                                       onDismissed: (_) => ref
                                           .read(
                                             tradingControllerProvider.notifier,
@@ -151,32 +149,9 @@ class WatchlistScreen extends ConsumerWidget {
                                                 TicketScreen(symbol: symbol),
                                           ),
                                         ),
-                                        trailing: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            IconButton(
-                                              tooltip:
-                                                  'Remove $symbol from watchlist',
-                                              onPressed: () => ref
-                                                  .read(
-                                                    tradingControllerProvider
-                                                        .notifier,
-                                                  )
-                                                  .removeStock(
-                                                    active.id,
-                                                    symbol,
-                                                  ),
-                                              icon: const Icon(
-                                                Icons.delete_outline,
-                                                color: Colors.red,
-                                                size: 15,
-                                              ),
-                                            ),
-                                            const Icon(
-                                              Icons.drag_handle,
-                                              color: Colors.grey,
-                                            ),
-                                          ],
+                                        trailing: const Icon(
+                                          Icons.drag_handle,
+                                          color: Colors.grey,
                                         ),
                                       ),
                                     );
@@ -297,6 +272,26 @@ class WatchlistScreen extends ConsumerWidget {
       ),
     );
   }
+
+  Future<bool> _confirmRemoveStock(BuildContext context, String symbol) async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Remove stock?'),
+          content: Text('Remove $symbol from this watchlist?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Remove'),
+            ),
+          ],
+        ),
+      ) ??
+      false;
 
   void _confirmDelete(BuildContext context, WidgetRef ref, String id) {
     showDialog<void>(
